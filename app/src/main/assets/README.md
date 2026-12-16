@@ -9,38 +9,37 @@ confirming that the model, board target and hash are correct.
 ```text
 DIS_WMDLB25FKA0960_v601_blueEncrypt.bin
 DIS_WMDLB25FKA0960_v601_speed.bin
-DIS_WMDLB25FKA0960_v601_time_voltage_v1_blueEncrypt.bin
-DIS_WMDLB25FKA0960_v601_time_voltage_v2_index33_blueEncrypt.bin
-DIS_WMDLB25FKA0960_v601_display_full_v4_time_voltage_v1_blueEncrypt.bin
-DIS_WMDLB25FKA0960_v601_display_full_v4_time_voltage_v2_index33_blueEncrypt.bin
+DIS_v601_v4_Lighting_BLE_v14_Settings_blueEncrypt.bin
 MZ3_30_original.bin
 MZ3_30_speed.bin
+MZ3_30_speed_toggle.bin
+MZ3_30_TFT_v607_stock.bin
+MZ3_30_TFT_v607_egg.bin
+FZ330_DIS_61358_stock.bin
+FZ330_DIS_61358_speed_v4.bin
+FZ3_110_DIS_v14_1_11_stock.bin
+FZ3_110_DIS_v14_1_11_speed.bin
 MMAX2_110P_stock.bin
 MMAX2_110P_speed.bin
+MMAX110_MK2_stock.bin
 MZMIX25_stock.bin
 MZMIX25_speed.bin
+MZMAX2025_DIS_candidate.bin
 TFT_Z019CYX25E8C8297_v341_blueEncrypt.bin
+TFT_Z019CYX25E8C8297_v341_power_panel_v17_blueEncrypt.bin
 F2Z_110MAX_TFT_v342.bin
 F2Z_DIS_v865_stock.bin
 F2Z_DIS_v865_rescue.bin
 F2Z_DIS_v865_25.bin
 F2Z_110MAX_DIS_2401_stock.bin
 F2Z_110MAX_DIS_2401_speed.bin
-```
-
-Time-voltage variants:
-
-```text
-V1: DIS property 0xB1
-V2: DIS property 0x33, matching the protector-board voltage
-```
-
-```text
-9374BE930B5C176270A3C2E0001A9FBFE8B1AC5095C890A1DB170822BEAF23E5
-  DIS_WMDLB25FKA0960_v601_time_voltage_v2_index33_blueEncrypt.bin
-
-EEFCB3C7A4A13F295E041A79B0FF09AC0CC434E37A0F8DB7102446C5AE1C74DC
-  DIS_WMDLB25FKA0960_v601_display_full_v4_time_voltage_v2_index33_blueEncrypt.bin
+CZ90_DIS_v1323_stock.bin
+CZ90_DIS_v1323_speed.bin
+NZMIX_DIS_v314_displayv4.bin
+NZMIX_DIS_v314_stock.bin
+NZMIX_DIS_ThirdParty_PurpleStrobe.bin
+F90M_DIS_v2_5_11_speed.bin
+F90M_DIS_v2_5_11_stock.bin
 ```
 
 The SHA-256 constants used by the application are defined in
@@ -56,6 +55,15 @@ The SHA-256 constants used by the application are defined in
 120CAE28F60EA52FCF0F595800867916F84127822AEBFC741EB09438649A6D24
   MZ3_30_speed.bin
 
+2525EE29E400560ED312F5C793B0E392B3385CFD13959441069F72BE44A22919
+  MZ3_30_speed_toggle.bin
+
+3B5A729D2F7977B278BD0588FA9F93934CD593255CCC00DF68FF369F127C4034
+  MZ3_30_TFT_v607_stock.bin
+
+7F2810F16761186F21523A213D3C5A3BDF3430C1408F0DD57FF5A4ADA0223D93
+  MZ3_30_TFT_v607_egg.bin
+
 412B037F2DDC043316CFB90625535BE7CCA685C630FF4B65D0D29F38C536D28C
   MMAX2_110P_stock.bin
 
@@ -67,6 +75,25 @@ The SHA-256 constants used by the application are defined in
 
 C0023C8FBDDC0AD9CC258203511BECC8228633ADF437F8A322C0B1369BC519BC
   MZMIX25_speed.bin
+
+1193810DC6E84FAB9EBCDBFF7BB91C771389C7F80CCAD8A0D03E89953274480B
+  MZMAX2025_DIS_candidate.bin (412736 bytes)
+
+`MZMAX2025` reuses `MZMIX25_stock.bin` as its DIS original because the
+user-provided `DIS_v789-3.1.5_Z01NDML25HHA3487_10c06f9f.bin` is byte-for-byte
+identical. Its TFT v607 payload reuses `MZ3_30_TFT_v607_stock.bin`: the
+user-provided download has a 0x400-byte outer wrapper, and the remaining
+4,019,008 bytes match the built-in asset exactly. The app sends the OTA payload
+directly, so it must not use the wrapped download as-is.
+
+`MZMAX2025_DIS_candidate.bin` is a third-party candidate, not a complete speed
+unlock image. Static review found one bypassed threshold branch, while another
+configuration limit remains. The app labels it as an untested candidate.
+The `MMax110MK2` profile (`2VDA`) routes the supplied DIS image through OTA for
+stock recovery using `MMAX110_MK2_stock.bin` (434656 bytes). Its SHA-256 is
+`ebfda3f868fcdd394e24c63cf28a8d69da78b1d9cd8ca5d5e1b7e5a50c9cbb86`.
+The separately named speed file has identical bytes, so the profile provides
+one stock recovery asset. On-vehicle validation of this recovery option is pending.
 
 65973F1858607D63F0A0F2E98580FCB1F835E1AFC5280C5BCFCAE788775ACFC1
   F2Z_110MAX_TFT_v342.bin
@@ -85,6 +112,12 @@ D75F06BAB03A5D5C774066B00F5DFB3878C66DEE5DFE8E1D795459DBAD4740F2
 
 30F8B20F906E0FBE3B8988970099CB7AA4873EBE4C53358F57671EE8E0FB37E0
   F2Z_110MAX_DIS_2401_speed.bin
+
+9D214C1871FC2F4217E8E72EB7333D0EC6D1DFB6F70E89661E22C0FE2106C88D
+  CZ90_DIS_v1323_stock.bin
+
+657E0498C52C3B9372EB41B84AFC8543B04EC82545C63AAAA23D6DF0C9BAE927
+  CZ90_DIS_v1323_speed.bin
 ```
 
 `F2Z_DIS_v865_stock.bin` keeps the original `RAW F2ZVCU` container and is used
@@ -102,3 +135,128 @@ also supports Android's system document picker. Recommended-firmware buttons
 still read the exact filenames above from this directory.
 
 The removed boot-animation packages are intentionally not included.
+
+The MZMIX2024 lighting button uses `DIS_v601_v4_Lighting_BLE_v14_Settings_blueEncrypt.bin`
+(392968 bytes; SHA-256 `17aa57aea3f6c1460d5287d249ea969ec3fc9bc8e2cbdb861e5659959077669a`).
+It keeps rainbow mode, alternates running-light colors globally, and supports a
+1–10 Hz strobe rate for P, running-light, and power-trigger effects.
+Power-trigger single-color modes use the selected primary color for every
+running-light marker. Version 14 adds lighting settings.
+
+F7 v2 enables the display fix: ON removes the 25 km/h cap and OFF applies it
+before unit conversion. It starts off, uses RAM only, and resets to off on every
+firmware restart. Version 1 requests and replies are rejected. The app reads the
+actual state, requires the write ACK, and reads again before showing success.
+P descriptors and native vehicle speed-control code are preserved.
+
+The `FZ330` profile is selected automatically for vehicle code `36DC`.
+Its two DIS assets are unchanged copies of the files supplied by 兵尐:
+
+```text
+FZ330_DIS_61358_stock.bin (404728 bytes)
+  Source: XSBing-FZ3-30仪表控制器DIS_v14.16.6123(61358).bin
+  SHA-256: 87b9c481a582a1d8f7ee98728470778fda569b98ef75d44415e075ffdbc2d86d
+
+FZ330_DIS_61358_speed_v4.bin (404728 bytes)
+  Source: XSBing-FZ3-30DIS_61358_24X03_speed_v4.bin
+  SHA-256: 911364703f9833233b3b25f21ce02428cae53942d85f029fe1f1bcb85bf0f7f0
+```
+
+FZ330 TFT v2.5.15 stock OTA image is byte-for-byte identical to
+`MZ3_30_TFT_v607_stock.bin` (4,019,008 bytes; SHA-256
+`3b5a729d2f7977b278bd0588fa9f93934cd593255ccc00df68ff369f127c4034`). The
+FZ330 profile reuses this payload instead of bundling a duplicate file. It is
+available as a stock TFT restore; it has not been tested by flashing an FZ330.
+FZ330 has no voltage-display or MZMIX2024 lighting image.
+
+The `Fz3 110` profile is selected automatically for vehicle code `36DB`.
+Its DIS pair is based on the official cloud OTA image v14.1.11 (`RAW 24X03`,
+internal build `15.15.6353`):
+
+```text
+FZ3_110_DIS_v14_1_11_stock.bin (412776 bytes)
+  SHA-256: 6517df9504977b51fd071415f57978ce337fef766abdae7f0cdf4d25277c25d4
+
+FZ3_110_DIS_v14_1_11_speed.bin (412776 bytes)
+  SHA-256: 50e9ca9994b63bfc79838fe1b64b61970be5cf5f5dddf9264849f0616ccc720e
+```
+
+`FZ3_110_DIS_v14_1_11_speed.bin` applies the same 4-byte display-limit branch
+patch (`ble.w -> b.w` at image offset `0x023556` and `ble -> b` at `0x023648`,
+bypassing the 25.099 km/h display clamp) as `FZ330_DIS_61358_speed_v4.bin`,
+updates the `RAW` image CRC-32 (`0x7b4f1eb2 -> 0xd3c6bb5b`), and has been
+verified on a `36DB` vehicle. Fz3 110 cloud TFT v607 is byte-for-byte identical
+to `MZ3_30_TFT_v607_stock.bin` and reuses that shared asset without duplicating
+it. Fz3 110 has no voltage-display or MZMIX2024 lighting image.
+
+The `Cz90` profile is selected automatically for vehicle code `0MDA`.
+Its two DIS assets are unchanged copies of the files supplied by LINGSHINs
+(https://github.com/LINGSHINs/cz90ninebotdebug):
+
+```text
+CZ90_DIS_v1323_stock.bin (438024 bytes)
+  Source: cz90_dis_v1323_official.bin
+  SHA-256: 9d214c1871fc2f4217e8e72eb7333d0ec6d1dfb6f70e89661e22c0fe2106c88d
+
+CZ90_DIS_v1323_speed.bin (438024 bytes)
+  Source: cz90_dis_v1323_dispunlock.bin
+  SHA-256: 657e0498c52c3b9372eb41b84afc8543b04ec82545c63aaaa23d6df0c9bae927
+```
+
+The speed image is a third-party display-unlock upload and is labeled
+“第三方用户上传固件” in the app. Cz90 has no built-in TFT, voltage-display or
+MZMIX2024 lighting image.
+
+The `NZMIX` manual firmware profile includes the user-supplied V1.3.14 stock
+image, a V1.3.14 display image from Zeus, and the earlier purple strobe boost
+image uploaded by a third party. The app offers them separately under “其他固件”.
+
+```text
+NZMIX_DIS_v314_displayv4.bin (102408 bytes)
+  Source: NZMIX_DIS_V1解码_3_14_displayv4.bin
+  Replaced by: nzmix.V1.3.14.display-v4(1).bin
+  SHA-256: d074a84e0ce663bb2f620964222ac7c4d69b177df6d53a136374b70f42503d67
+
+NZMIX_DIS_v314_stock.bin (102408 bytes)
+  Source: nzmix.仪表控制器.V1.3.14.bin
+  SHA-256: 3ac421aebd2fadc6026a8daa559b51108f7b76c91d9940c55c7da5866c98d380
+
+NZMIX_DIS_ThirdParty_PurpleStrobe.bin (102408 bytes)
+  Source: third-party user upload
+  SHA-256: 6066979f355701cf663248c2269c828cb62013d2e1369154fe588c48b19c8747
+```
+
+The app verifies each file's size and SHA-256 before writing. The V1.3.14 stock
+image and the third-party upload await on-vehicle validation.
+
+The manual `F90M / 老款 FZMix` profile offers V2.5.11 stock recovery and a
+third-party speed image. Both files are bundled as supplied.
+
+```text
+F90M_DIS_v2_5_11_stock.bin (103688 bytes)
+  Source: f90m.仪表控制器.V2.5.11.BIN
+  SHA-256: f81b55eac73154d1d172dd04fd499adad5d2af99d95bb5639476117db5721e17
+
+F90M_DIS_v2_5_11_speed.bin (103688 bytes)
+  Source: F90M_DIS_V2_5_11.bin
+  SHA-256: a55c25797249abb41282b1095c1d096d46562d8d8e8e663c3e4d99c56ea9a12c
+```
+
+The speed image passed container checksum validation. On-vehicle validation
+of both images is pending.
+
+
+The MZMIX2024 TFT v341 POWER panel v17 package is exposed only for the MZMIX2024
+profile:
+
+```text
+TFT_Z019CYX25E8C8297_v341_power_panel_v17_blueEncrypt.bin
+  1796400 bytes
+  SHA-256: 5d0d1864988425474c3e712601915f7e7b07e0c43cdfce8267c58a31862a8310
+```
+
+It displays voltage, current, and power. The current value is derived from the
+signed power reading and voltage, so its accuracy depends on synchronized
+telemetry. TEA checksum and RAW4TFT container-length checks pass. The supplied
+test report covers emulator-based display and simulated communications. Cold
+boot, vehicle communications, and real current accuracy have not been tested.
